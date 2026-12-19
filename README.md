@@ -57,7 +57,7 @@ Spearman correlation matrix and methodology notes (page 2 of the dashboard). Ful
 1. Download the CSVs from [Kaggle](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) and load them into a BigQuery dataset named `Olist_data` with these table names: `order_data`, `customers_dataset`, `order_items_data`, `order_payments_data`, `order_review_data`, `products_data`, `sellers_data`, `category_name_translation` (the translation table was loaded without a header row, so its columns are `string_field_0` / `string_field_1`).
 2. Run the SQL files in numeric order: `01_data_profiling/` → `02_staging_views/` (creates the views) → `03_analysis/`.
 3. Export `17_category_delay_anova.sql` and `18_for_regression.sql` results to CSV and open the `.omv` files in [jamovi](https://www.jamovi.org/) to reproduce the ANOVA and logistic regression.
-4. `22_order_level_tableau_extract.sql` is the data source for `tableau/olist_ecommerce_analysis.twbx`.
+4. `22_order_level_tableau_extract.sql` is the data source for `tableau/Olist_e-commerce_analysis.twbx`.
 
 ---
 
@@ -79,7 +79,7 @@ olist-ecommerce-analysis/
 │   ├── olist_logit_or.csv
 │   └── olist_spearman_corr_heatmap.csv
 ├── tableau/
-│   └── olist_ecommerce_analysis.twbx
+│   └── Olist_e-commerce_analysis.twbx
 └── images/
     ├── executive_overview.png
     └── statistical_appendix.png
