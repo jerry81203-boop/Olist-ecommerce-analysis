@@ -1,0 +1,8 @@
+predictor,odds_ratio,ci_lower,ci_upper,risk_level
+Multi-Item Order,3.0512,2.8608,3.2542,High
+RJ State (Non-Delay Risk),1.3177,1.2363,1.4045,High
+Order Value (Log GMV),1.1815,1.1331,1.232,Medium
+Delay Duration (+1 Day),1.1776,1.1636,1.1917,High
+Cross-State Transit,1.1384,1.0762,1.2042,Medium
+Freight Ratio (+10%),1.0422,1.014,1.0711,Low
+Delay x Freight Ratio,1.0088,1.0038,1.0137,Low
