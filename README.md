@@ -13,6 +13,13 @@ High 1-star review rates directly erode marketplace trust and repeat purchase in
 
 ---
 
+## 📦 Data
+* **Source:** [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) (Kaggle) — ~100k orders placed on Olist marketplaces in Brazil, 2016–2018.
+* **License:** CC BY-NC-SA 4.0. Raw CSVs are not redistributed in this repository; only aggregated outputs (`data/`) are included.
+* **Scope:** Delivered orders only; one row per order after de-duplicating item, payment and review fan-out (see `sql/01_data_profiling/02_fan_out_data_overview.sql` and `sql/03_analysis/12_fanout_check.sql`).
+
+---
+
 ## 🛠️ Tech Stack & Pipeline
 * **Data Engineering:** Google BigQuery SQL (`vw_olist_order_mart`, cleaning & feature engineering on $N = 95,824$ delivered orders)
 * **Statistical Modeling:** Jamovi (Spearman's Rank Correlation Matrix, Welch's ANOVA & Binomial Logistic Regression with 95% CI)
@@ -23,7 +30,7 @@ High 1-star review rates directly erode marketplace trust and repeat purchase in
 ## 📊 Key Findings & Business Recommendations
 
 ### 1. The "Day-4 Review Cliff" & Golden Recovery Window
-* **Finding:** Delivery delay is the strongest univariate driver of 1-star reviews ($\rho = 0.401, p < .001$). Orders delayed **1–3 days** maintain a **26.3%** 1-star rate (*Golden Recovery Window*), but once delays hit **4–7 days**, the 1-star rate surges by **+33.1 percentage points** to **59.3%**.
+* **Finding:** Delivery delay is the strongest univariate driver of 1-star reviews ($\rho = 0.401, p < .001$). Orders delayed **1–3 days** maintain a **26.3%** 1-star rate (*Golden Recovery Window*), but once delays hit **4–7 days**, the 1-star rate jumps to **59.3%** — a **+33.1 percentage-point** surge (computed from unrounded rates: 26.25% → 59.31%).
 * **Action:** Deploy automated proactive customer outreach (e.g., delay alerts + shipping vouchers) at **Day 2 of delay** to intercept dissatisfied buyers before they cross the Day-4 threshold.
 
 ### 2. Multi-Item Order Risk is Independent of Logistics Delay
@@ -35,7 +42,22 @@ High 1-star review rates directly erode marketplace trust and repeat purchase in
 
 ### 4. Regional Outlier & Installment GMV Engine
 * **Regional Risk:** Rio de Janeiro (**RJ**) stands out as a high-volume, high-risk outlier in both late delivery rate and 1-star review rate (viewable via dynamic Scatter Plot / Brazil Choropleth Map toggle).
-* **Payment Economics:** The **7–10× credit card installment tier** acts as the core GMV engine—driving **31.5% of total GMV** from just **15.7% of orders** (**3.31× AOV**). Protecting delivery SLAs for high-installment orders yields the highest revenue retention ROI.
+* **Payment Economics:** Among credit-card orders, the **7–10× installment tier** acts as the core GMV engine—driving **31.5% of credit-card GMV** from just **15.7% of credit-card orders**, with an average order value **3.31× that of single-payment (1×) orders**. Protecting delivery SLAs for high-installment orders yields the highest revenue retention ROI.
+
+---
+
+## 📈 Statistical Appendix
+Spearman correlation matrix and methodology notes (page 2 of the dashboard). Full model outputs are in [`analysis/analysis_methodology_report.md`](analysis/analysis_methodology_report.md) and [`analysis/jamovi_output_report.pdf`](analysis/jamovi_output_report.pdf).
+
+![Statistical Appendix Preview](images/statistical_appendix.png)
+
+---
+
+## 🔁 How to Reproduce
+1. Download the CSVs from [Kaggle](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) and load them into a BigQuery dataset named `Olist_data` with these table names: `order_data`, `customers_dataset`, `order_items_data`, `order_payments_data`, `order_review_data`, `products_data`, `sellers_data`, `category_name_translation` (the translation table was loaded without a header row, so its columns are `string_field_0` / `string_field_1`).
+2. Run the SQL files in numeric order: `01_data_profiling/` → `02_staging_views/` (creates the views) → `03_analysis/`.
+3. Export `17_category_delay_anova.sql` and `18_for_regression.sql` results to CSV and open the `.omv` files in [jamovi](https://www.jamovi.org/) to reproduce the ANOVA and logistic regression.
+4. `22_order_level_tableau_extract.sql` is the data source for `tableau/olist_ecommerce_analysis.twbx`.
 
 ---
 
@@ -62,3 +84,10 @@ olist-ecommerce-analysis/
     ├── executive_overview.png
     └── statistical_appendix.png
 ```
+
+---
+
+## 👤 Author
+**Jerry** — Data Analyst
+
+[GitHub](https://github.com/jerry81203-boop) · [Tableau Public](https://public.tableau.com/app/profile/chejui.chang)
