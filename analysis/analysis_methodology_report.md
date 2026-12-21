@@ -1,7 +1,7 @@
 # Statistical Analysis & Modeling Report (Jamovi)
 
 * **Dataset:** `vw_olist_order_mart` ($N = 95,824$ delivered orders)
-* **Statistical Software:** jamovi 2.7.41.0 (Spearman's Rank Correlation, Binomial Logistic Regression, Welch's One-Way ANOVA)
+* **Statistical Software:** jamovi 2.7.41.0 (Spearman's Rank Correlation, Binomial Logistic Regression, Welch's One-Way ANOVA); all three analyses replicated in Python (scipy, statsmodels, pingouin) with identical results — see [`../notebooks/python_replication.ipynb`](../notebooks/python_replication.ipynb)
 * **Target Variable:** `has_1_star_review` (Binary: `1` = 1-Star Review, `0` = 2–5 Star Review)
 
 ---
@@ -40,6 +40,8 @@ A **Binomial Logistic Regression** model was fitted to quantify the independent 
 
 *(Exact 4-decimal values are archived in [`../data/olist_logit_or.csv`](../data/olist_logit_or.csv).)*
 
+**Model fit:** McFadden's pseudo $R^2 = 0.116$ (log-likelihood $= -27{,}153$ vs. null $= -30{,}704$). This is a reasonable fit for order-level behavioural data, where many drivers of review scores (product quality, personal expectations) are not observed; the odds ratios above remain precisely estimated.
+
 ---
 
 ## 3. Product Category Delay Check (Welch's One-Way ANOVA)
@@ -48,7 +50,8 @@ To verify whether delivery delays are concentrated in specific product categorie
 
 * **Welch's ANOVA Result:** $F(11, 23322) = 8.31, p < .001$
 * **Post-Hoc Finding:** While statistically significant due to large sample size, the maximum pairwise mean difference across all 12 categories is only **1.19 days** (`auto` vs. `cool_stuff`, $p < .001$; `telephony` vs. `cool_stuff` = 1.16 days, $p < .001$).
-* **Operational Takeaway:** Category-level differences in shipping delay have **small practical effect size** compared to the **Day-4 Review Cliff** (+33.1 pp surge in 1-star reviews). Operational interventions should therefore prioritize **delay-threshold alerts (Day 2)** and **multi-item fulfillment audits** rather than category-specific carrier rules.
+* **Effect Size:** Product category explains only **0.14%** of the variance in delay days (partial $\eta^2 = 0.0014$), and the largest pairwise difference is very small (Hedges' $g = 0.11$; every one of the 66 pairs is below $|g| = 0.12$, against a conventional "small" threshold of 0.2).
+* **Operational Takeaway:** Category-level differences in shipping delay have **small practical effect size** compared to the **Day-4 Review Cliff** (+33.4 pp surge in 1-star reviews). Operational interventions should therefore prioritize **delay-threshold alerts (Day 2)** and **multi-item fulfillment audits** rather than category-specific carrier rules.
 
 ---
 
@@ -70,3 +73,4 @@ To verify whether delivery delays are concentrated in specific product categorie
 * **Consolidated Jamovi Output Report (PDF):** [`./jamovi_output_report.pdf`](./jamovi_output_report.pdf) *(Logistic Regression, 7×7 Spearman Matrix, Welch's ANOVA & 12-Category Games-Howell Post-Hoc)*
 * **Regression Summary CSV:** [`../data/olist_logit_or.csv`](../data/olist_logit_or.csv)
 * **Spearman Matrix CSV:** [`../data/olist_spearman_corr_heatmap.csv`](../data/olist_spearman_corr_heatmap.csv)
+* **Python Replication Notebook:** [`../notebooks/python_replication.ipynb`](../notebooks/python_replication.ipynb) *(re-runs all three analyses and checks every correlation and odds ratio against the jamovi output; also reports model fit and effect sizes)*
